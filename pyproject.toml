@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flex-oss-guardian"
+version = "1.0.0"
+description = "Offline repository checks and pull request comparisons with source-free reports."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{name = "FLEX OSS Guardian contributors"}]
+keywords = ["repository", "maintenance", "secrets", "ci", "sarif"]
+classifiers = [
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+flex-guardian = "flex_guardian.cli:main"
+
+[project.optional-dependencies]
+dev = ["coverage==7.18.1", "ruff==0.17.8"]
+
+[tool.setuptools.packages.find]
+include = ["flex_guardian*"]
+
+[tool.coverage.run]
+branch = true
+source = ["flex_guardian"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+precision = 2
+
+[tool.ruff]
+target-version = "py311"
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

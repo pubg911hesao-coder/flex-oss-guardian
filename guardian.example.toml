@@ -1,0 +1,11 @@
+# Pass explicitly with --config guardian.example.toml
+# --config guardian.example.toml seçeneğiyle kullan.
+[guardian]
+fail_on = "high"
+max_kib = 1024
+max_files = 20000
+exclude = ["vendor/*", "generated/*"]
+
+# A list of reviewed exceptions, for example ["DEP001"] for a constraints input.
+# İncelenmiş istisnalar için kural kimlikleri eklenebilir.
+disable = []

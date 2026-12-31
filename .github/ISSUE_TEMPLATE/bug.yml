@@ -1,0 +1,33 @@
+name: Report a bug or incorrect finding
+description: Use a synthetic example and remove private information.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For confidential issues, follow SECURITY.md. Never paste credentials, original source files or unredacted reports.
+  - type: input
+    id: version
+    attributes:
+      label: Guardian version, Python version and OS
+      placeholder: "1.0.0, Python 3.12, Linux"
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID, if applicable
+      placeholder: "ENV001"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction using fictional data
+      description: Include a command with relative paths only.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
